@@ -51,3 +51,35 @@ def show_tree(root, highlight_path=None):
     for i, child in enumerate(root.children):
         last_child = i == len(root.children) - 1
         draw(child, "", last_child)
+
+
+def show_dp_table(arr, strict=True):
+    print("\nTabel Dynamic Programming")
+
+    if not arr:
+        print("Deret kosong.")
+        print("Panjang LIS (DP): 0")
+        return 0
+
+    dp = [1] * len(arr)
+
+    for i in range(len(arr)):
+        for j in range(i):
+            if strict:
+                valid = arr[j] < arr[i]
+            else:
+                valid = arr[j] <= arr[i]
+
+            if valid:
+                dp[i] = max(dp[i], dp[j] + 1)
+
+    print(f"{'Indeks':<10}{'Angka':<12}{'DP':<10}")
+    print("-" * 32)
+
+    for i in range(len(arr)):
+        print(f"{i:<10}{arr[i]:<12}{dp[i]:<10}")
+
+    print("-" * 32)
+    print("Panjang LIS (DP):", max(dp))
+
+    return max(dp)
