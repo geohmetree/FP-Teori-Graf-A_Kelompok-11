@@ -5,10 +5,7 @@ from input_handler import (
     ask_strict
 )
 
-# Import fungsi dari Anggota A
 from lis import find_lis
-
-# Import fungsi dari Anggota C
 from output import show_result, show_dp_table
 
 
@@ -105,17 +102,13 @@ def main():
             print("\nProgram selesai.")
             break
 
-        # Memilih jenis subsequence
         strict = ask_strict()
 
-        # Memanggil algoritma dari Anggota A
         result = find_lis(numbers, strict=strict)
 
-        # Menampilkan hasil dari Anggota C
         show_result(numbers, result)
         show_dp_table(numbers, result)
 
-        # Menanyakan apakah pengguna ingin mengulang
         while True:
 
             again = input(

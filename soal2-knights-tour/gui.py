@@ -1,9 +1,4 @@
-"""gui.py - Tampilan Tkinter untuk The Knight's Tour.
 
-GUI tidak tahu cara mencari rute. Ia hanya memanggil solver dan menggambar hasilnya:
-    solver(n, start, mode) -> list[(baris, kolom)] atau None
-    mode: "open" atau "closed"; start: (baris, kolom) mulai dari 0.
-"""
 import threading
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -165,7 +160,7 @@ class KnightGUI:
         def kerja():
             try:
                 hasil["tour"] = self.solver(n, start, mode)
-            except Exception as e:      # jangan biarkan thread mati diam-diam
+            except Exception as e:      
                 hasil["error"] = str(e)
             hasil["selesai"] = True
 
