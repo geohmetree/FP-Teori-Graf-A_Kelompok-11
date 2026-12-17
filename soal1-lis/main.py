@@ -6,7 +6,7 @@ from input_handler import (
 )
 
 # Import fungsi dari Anggota A
-from lis import lis_dp
+from lis import find_lis
 
 # Import fungsi dari Anggota C
 from output import show_result, show_dp_table
@@ -109,7 +109,7 @@ def main():
         strict = ask_strict()
 
         # Memanggil algoritma dari Anggota A
-        result = lis_dp(numbers, strict=strict)
+        result = find_lis(numbers, strict=strict)
 
         # Menampilkan hasil dari Anggota C
         show_result(numbers, result)
